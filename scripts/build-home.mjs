@@ -1,5 +1,5 @@
 // 由 data/repositories.json（中文介绍）、data/scan.json（扫描结果）与 data/portal.json（首页入口）生成：
-//   docs/index.html        首页：通往各个网页与 GitHub 账号的总入口
+//   docs/navigation.html   仓库、资料和网页工具导航
 //   docs/repos/index.html  仓库总览网页
 //   README.md              仓库说明
 // 不联网；先运行 node scripts/scan-repos.mjs 刷新扫描结果。
@@ -138,7 +138,7 @@ function branchStateBadge(branch) {
 const favicon = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231d2723'/%3E%3Ctext x='32' y='46' text-anchor='middle' font-family='Georgia,serif' font-size='42' fill='%23e2875f'%3E%CE%A3%3C/text%3E%3C/svg%3E";
 const themeIcon = '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 3.5a8.5 8.5 0 0 1 0 17Z"/></svg>';
 const siteNav = (prefix, current) => `<header class="site-nav"><div class="site-nav-inner">
-    <a class="site-home" href="${prefix}" aria-label="xhc144 首页"><span aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M6 3h12v2H9l6 7-6 7h9v2H6v-2l6-7-6-7Z"/></svg></span><b>xhc<i>144</i></b></a>
+    <a class="site-home" href="${prefix}navigation.html" aria-label="GitHub 导航"><span aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M6 3h12v2H9l6 7-6 7h9v2H6v-2l6-7-6-7Z"/></svg></span><b>xhc<i>144</i></b></a>
     <nav class="site-links" aria-label="站点导航">${[['repos/', '仓库总览'], ['materials/', 'PDF 资料库'], ['translations/', '书籍翻译']].map(([href, label]) => `<a href="${prefix}${href}"${href === current ? ' aria-current="page"' : ''}>${label}</a>`).join('')}</nav>
     <button type="button" class="theme-toggle" id="theme-toggle" aria-label="切换深浅色">${themeIcon}</button>
   </div></header>`;
@@ -306,7 +306,7 @@ ${owners.map(owner => `
   <footer class="site-footer">
     <div class="wrap">
       <p>分支入口核对：${esc(branchRefsTime)} UTC · 文件统计扫描：${esc(scan.scannedAt.replace('T', ' ').slice(0, 16))} UTC</p>
-      <nav aria-label="维护入口"><a href="../">首页</a><a href="${SELF}">本页源码</a><a href="${SELF}/blob/main/AGENTS.md">维护规则</a><a href="../materials/">PDF 资料库</a><a href="#main">回到顶部 ↑</a></nav>
+      <nav aria-label="维护入口"><a href="../navigation.html">GitHub 导航</a><a href="${SELF}">本页源码</a><a href="${SELF}/blob/main/AGENTS.md">维护规则</a><a href="../materials/">PDF 资料库</a><a href="#main">回到顶部 ↑</a></nav>
     </div>
   </footer>
 </body>
@@ -342,7 +342,7 @@ const portalHtml = `<!doctype html>
   <meta name="theme-color" content="#f6f4ee" media="(prefers-color-scheme: light)">
   <meta name="theme-color" content="#141513" media="(prefers-color-scheme: dark)">
   <link rel="icon" href="${favicon}">
-  <script src="./boot.js" data-portal></script>
+  <script src="./boot.js"></script>
   <link rel="stylesheet" href="./site.css?v=20261116-nav">
   <link rel="stylesheet" href="./portal.css?v=20261116-nav">
   <script src="./site.js?v=${scannedDate}" defer></script>
@@ -385,9 +385,9 @@ const mdEsc = value => String(value ?? '').replace(/\|/g, '\\|');
 const mdLinks = repo => repo.links.filter(link => link.label !== '仓库主页').map(link => `[${link.label}](${link.url})`).join(' · ');
 const readme = `# xhc144 仓库总览
 
-**网页版：[${PAGES.replace('https://', '').replace(/\/$/, '')}](${PAGES})**（首页）${portalEntries.map(entry => ` · [${entry.name}](${new URL(entry.url, PAGES).href})`).join('')}
+**网页版：[GitHub 导航](${PAGES}navigation.html)**${portalEntries.map(entry => ` · [${entry.name}](${new URL(entry.url, PAGES).href})`).join('')}
 
-在线网页入口核对：2026-11-16。${portalApps.map(app => `[${mdEsc(app.name)}](${new URL(app.url, PAGES).href})`).join(' · ')}。暂不可用的旧入口不进入首页和搜索。
+${portalApps.map(app => `[${mdEsc(app.name)}](${new URL(app.url, PAGES).href})`).join(' · ')}。暂不可用的旧入口不进入导航和搜索。
 
 本导航收录个人账号与 ${totals.owners - 1} 个组织下的 **${totals.repos} 个仓库**。下面按组织列出用途与入口；**${branchOverview}**，见[分支核查](#分支核查)。
 
@@ -424,14 +424,14 @@ ${pendingBranches.length ? `### 待核查分支\n\n只确认以下分支仍存�
 \`\`\`bash
 node scripts/scan-repos.mjs     # 重新扫描全部仓库与分支，写入 data/scan.json
 node scripts/refresh-branch-refs.mjs  # 只刷新已收录仓库的分支入口，不重扫文件树
-node scripts/build-home.mjs     # 生成首页 docs/index.html、仓库总览 docs/repos/index.html 与 README.md
+node scripts/build-home.mjs     # 生成导航 docs/navigation.html、仓库总览 docs/repos/index.html 与 README.md
 \`\`\`
 
 新增或改名的仓库在 [data/repositories.json](data/repositories.json) 里补中文介绍；首页的入口与在线网页列表在 [data/portal.json](data/portal.json)，暂不可用的入口设为 \`enabled: false\`，核实恢复后再启用。未收录的仓库会先用 GitHub 简介生成并在命令行提示。PDF 资料库的数据与测试见 \`docs/materials/\`、\`scripts/normalize-catalog.js\` 与 \`tests/\`。维护规则见 [AGENTS.md](AGENTS.md)。
 `;
 
 fs.mkdirSync(path.join(root, 'docs', 'repos'), {recursive: true});
-fs.writeFileSync(path.join(root, 'docs', 'index.html'), protectHtml(portalHtml));
+fs.writeFileSync(path.join(root, 'docs', 'navigation.html'), protectHtml(portalHtml));
 fs.writeFileSync(path.join(root, 'docs', 'repos', 'index.html'), protectHtml(html.replace(/[ \t]+$/gm, '')));
 fs.writeFileSync(path.join(root, 'README.md'), readme);
-console.log(`已生成首页、仓库总览与 README.md：收录 ${totals.repos} 个仓库，${totals.branches} 个非默认分支；${totals.pending} 个待核查，${totals.open} 个保留内容差异记录`);
+console.log(`已生成导航、仓库总览与 README.md：收录 ${totals.repos} 个仓库，${totals.branches} 个非默认分支；${totals.pending} 个待核查，${totals.open} 个保留内容差异记录`);

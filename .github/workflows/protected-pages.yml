@@ -6,6 +6,9 @@ on:
       publish_directory:
         type: string
         required: true
+      public_root_redirect:
+        type: boolean
+        default: false
 
 permissions:
   contents: read
@@ -35,6 +38,7 @@ jobs:
       - name: Build guarded publication without changing source files
         env:
           PUBLISH_DIRECTORY: ${{ inputs.publish_directory }}
+          PUBLIC_ROOT_REDIRECT: ${{ inputs.public_root_redirect }}
         shell: bash
         run: |
           set -euo pipefail
@@ -50,6 +54,10 @@ jobs:
           fi
           node .site-access-tools/scripts/enforce-access-gate.mjs "$output"
           node .site-access-tools/scripts/enforce-access-gate.mjs "$output" --check
+          if [ "$PUBLIC_ROOT_REDIRECT" = true ]; then
+            test "$PUBLISH_DIRECTORY" = docs
+            cp docs/index.html "$output/index.html"
+          fi
           touch "$output/.nojekyll"
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v4

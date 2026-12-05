@@ -13,6 +13,7 @@ const root = path.join(path.dirname(fileURLToPath(import.meta.url)), '..');
 const SITE = 'https://xhc144.github.io/';
 const SOURCES = [
   {file: 'docs/index.html', page: SITE},
+  {file: 'docs/navigation.html', page: new URL('navigation.html', SITE).href},
   {file: 'docs/repos/index.html', page: SITE + 'repos/'},
   {file: 'docs/materials/index.html', page: SITE + 'materials/'},
   {file: 'docs/materials/app.js', page: SITE + 'materials/'},
@@ -37,8 +38,8 @@ for (const {file, page} of SOURCES) {
   }
 }
 // 首页 JSON 索引里的相对链接
-const portalIndex = fs.readFileSync(path.join(root, 'docs/index.html'), 'utf8').match(/<script type="application\/json" id="index-data">([\s\S]*?)<\/script>/);
-if (portalIndex) for (const item of JSON.parse(portalIndex[1])) add(new URL(item.u, SITE).href, 'docs/index.html（搜索索引）');
+const portalIndex = fs.readFileSync(path.join(root, 'docs/navigation.html'), 'utf8').match(/<script type="application\/json" id="index-data">([\s\S]*?)<\/script>/);
+if (portalIndex) for (const item of JSON.parse(portalIndex[1])) add(new URL(item.u, SITE).href, 'docs/navigation.html（搜索索引）');
 
 // ---------- GitHub 查询（带缓存） ----------
 async function gh(args) {

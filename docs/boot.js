@@ -13,6 +13,10 @@
     location.replace(new URL('repos/', script.src).href + hash);
     return;
   }
+  if (portal) {
+    location.replace(document.querySelector('link[rel="canonical"]').href);
+    return;
+  }
   try {
     var theme = localStorage.getItem('repo-index-theme');
     if (theme === 'light' || theme === 'dark') document.documentElement.setAttribute('data-theme', theme);

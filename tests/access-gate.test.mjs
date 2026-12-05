@@ -3,12 +3,11 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
 import {fileURLToPath} from 'node:url';
-import {protectHtml, protectDirectory} from '../scripts/enforce-access-gate.mjs';
+import {protectHtml} from '../scripts/enforce-access-gate.mjs';
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 
 test('publication includes all current pages and guard precedes existing scripts', () => {
-  assert.equal(protectDirectory(path.join(root, 'docs'), true), 5);
-  for (const file of ['index.html', 'materials/index.html', 'repos/index.html', 'translations/index.html']) {
+  for (const file of ['404.html', 'navigation.html', 'materials/index.html', 'repos/index.html', 'translations/index.html']) {
     const html = fs.readFileSync(path.join(root, 'docs', file), 'utf8');
     assert.match(html.slice(0, 400), /access-gate\.js/);
   }

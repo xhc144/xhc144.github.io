@@ -1,6 +1,6 @@
 {
-  "title": "xhc144",
-  "tagline": "数学 · 资料 · 作品",
+  "title": "GitHub 导航",
+  "tagline": "仓库、资料与在线工具",
   "entries": [
     {
       "name": "仓库总览",
@@ -84,9 +84,9 @@
       "enabled": false
     },
     {
-      "name": "个人博客",
-      "url": "http://106.55.36.106/personal/",
-      "note": "文章、新闻与个人项目",
+      "name": "个人主页",
+      "url": "https://guanhengsoft.com/personal/",
+      "note": "文章、数学可视化与项目",
       "group": "网页"
     },
     {
@@ -112,78 +112,6 @@
       "url": "http://106.55.36.106/",
       "note": "关衡集团网站",
       "group": "网页"
-    },
-    {
-      "name": "文章归档",
-      "url": "http://106.55.36.106/personal/archive/",
-      "note": "个人博客 · 文章归档",
-      "group": "博客"
-    },
-    {
-      "name": "每日新闻",
-      "url": "http://106.55.36.106/personal/news/",
-      "note": "个人博客 · 每日新闻",
-      "group": "博客"
-    },
-    {
-      "name": "资料库",
-      "url": "http://106.55.36.106/personal/media/",
-      "note": "个人博客 · 资料库",
-      "group": "博客"
-    },
-    {
-      "name": "数学",
-      "url": "http://106.55.36.106/personal/math/",
-      "note": "个人博客 · 数学",
-      "group": "博客"
-    },
-    {
-      "name": "物理",
-      "url": "http://106.55.36.106/personal/physics/",
-      "note": "个人博客 · 物理",
-      "group": "博客"
-    },
-    {
-      "name": "项目",
-      "url": "http://106.55.36.106/personal/projects/",
-      "note": "个人博客 · 项目",
-      "group": "博客"
-    },
-    {
-      "name": "随笔",
-      "url": "http://106.55.36.106/personal/notes/",
-      "note": "个人博客 · 随笔",
-      "group": "博客"
-    },
-    {
-      "name": "Lean",
-      "url": "http://106.55.36.106/personal/categories/Lean/",
-      "note": "个人博客 · Lean",
-      "group": "博客"
-    },
-    {
-      "name": "学习成果",
-      "url": "http://106.55.36.106/personal/honors/",
-      "note": "个人博客 · 学习成果",
-      "group": "博客"
-    },
-    {
-      "name": "关于我",
-      "url": "http://106.55.36.106/personal/about/",
-      "note": "个人博客 · 关于我",
-      "group": "博客"
-    },
-    {
-      "name": "联系",
-      "url": "http://106.55.36.106/personal/contact/",
-      "note": "个人博客 · 联系",
-      "group": "博客"
-    },
-    {
-      "name": "站内搜索",
-      "url": "http://106.55.36.106/personal/search/",
-      "note": "个人博客 · 站内搜索",
-      "group": "博客"
     }
   ],
   "accounts": {

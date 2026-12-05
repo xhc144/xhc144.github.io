@@ -14,11 +14,11 @@ assert.deepEqual(Object.keys(selectPublishedRepositories({
   'example/public':{private:false},'example/private':{private:true}
 })),['example/public']);
 const forbidden=['course-materials','yupin-lecture-notes','tsinghua-math-exams','qiuzhen-supplementary-library'];
-for(const file of ['data/repositories.json','data/scan.json','docs/materials/catalog.json','docs/index.html','docs/repos/index.html','README.md']){
+for(const file of ['data/repositories.json','data/scan.json','docs/materials/catalog.json','docs/navigation.html','docs/repos/index.html','README.md']){
   const body=read(file);
   for(const value of forbidden) assert(!body.includes(value),file+' must not disclose removed archive navigation');
 }
-for(const file of ['docs/index.html','docs/repos/index.html','docs/materials/index.html','README.md']){
+for(const file of ['docs/navigation.html','docs/repos/index.html','docs/materials/index.html','README.md']){
   const body=read(file);
   assert(!/私有|有权限的|按可见性筛选/.test(body),file+' has no private markers');
   assert(body.includes('translations/'),file+' links to book translation search');
