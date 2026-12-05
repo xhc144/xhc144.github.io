@@ -1,4 +1,4 @@
-name: Publish password-gated Pages
+name: Publish GitHub Pages
 
 on:
   workflow_call:
@@ -6,9 +6,6 @@ on:
       publish_directory:
         type: string
         required: true
-      public_root_redirect:
-        type: boolean
-        default: false
 
 permissions:
   contents: read
@@ -16,7 +13,7 @@ permissions:
   id-token: write
 
 concurrency:
-  group: password-gated-pages
+  group: github-pages
   cancel-in-progress: false
 
 jobs:
@@ -30,19 +27,16 @@ jobs:
       - uses: actions/checkout@v6
         with:
           repository: xhc144/xhc144.github.io
-          path: .site-access-tools
-          sparse-checkout: |
-            scripts/enforce-access-gate.mjs
-            docs/404.html
+          path: .pages-template
+          sparse-checkout: docs/404.html
           sparse-checkout-cone-mode: false
-      - name: Build guarded publication without changing source files
+      - name: Prepare the publication directory
         env:
           PUBLISH_DIRECTORY: ${{ inputs.publish_directory }}
-          PUBLIC_ROOT_REDIRECT: ${{ inputs.public_root_redirect }}
         shell: bash
         run: |
           set -euo pipefail
-          output="$RUNNER_TEMP/password-gated-site"
+          output="$RUNNER_TEMP/pages-site"
           mkdir -p "$output"
           if [ "$PUBLISH_DIRECTORY" = "." ]; then
             git archive HEAD | tar -x -C "$output"
@@ -50,19 +44,13 @@ jobs:
             git archive "HEAD:$PUBLISH_DIRECTORY" | tar -x -C "$output"
           fi
           if [ ! -f "$output/404.html" ]; then
-            cp .site-access-tools/docs/404.html "$output/404.html"
-          fi
-          node .site-access-tools/scripts/enforce-access-gate.mjs "$output"
-          node .site-access-tools/scripts/enforce-access-gate.mjs "$output" --check
-          if [ "$PUBLIC_ROOT_REDIRECT" = true ]; then
-            test "$PUBLISH_DIRECTORY" = docs
-            cp docs/index.html "$output/index.html"
+            cp .pages-template/docs/404.html "$output/404.html"
           fi
           touch "$output/.nojekyll"
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v4
         with:
-          path: ${{ runner.temp }}/password-gated-site
+          path: ${{ runner.temp }}/pages-site
       - name: Deploy
         id: deployment
         uses: actions/deploy-pages@v4

@@ -22,10 +22,11 @@ const redirect = read('docs/index.html');
 assert(redirect.includes('<link rel="canonical" href="https://guanhengsoft.com/personal/">'));
 assert(!redirect.includes('access-gate'));
 assert(!/[?]{2,}|\uFFFD/.test(home), 'Homepage has no corrupted Chinese labels');
-for (const file of ['docs/navigation.html', 'docs/repos/index.html', 'docs/materials/index.html', 'docs/translations/index.html']) {
+for (const file of ['docs/404.html', 'docs/navigation.html', 'docs/repos/index.html', 'docs/materials/index.html', 'docs/translations/index.html']) {
   const text = read(file);
+  assert(!text.includes('access-gate'), file + ': can be opened without a visitor password');
   assert(!/href="[^\"]*claude-lab\//.test(text), file + ': no dead laboratory navigation');
-  if (file !== 'docs/navigation.html') {
+  if (!['docs/404.html', 'docs/navigation.html'].includes(file)) {
     assert(/class="site-home"[^>]*>[\s\S]*?<svg\b/.test(text), file + ': stable vector brand');
     assert(text.includes('site.css?v=20261116-nav'), file + ': refreshed shared stylesheet');
   }

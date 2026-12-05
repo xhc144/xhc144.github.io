@@ -9,7 +9,6 @@ permissions:
   id-token: write
 jobs:
   publish:
-    uses: ./.github/workflows/protected-pages.yml
+    uses: ./.github/workflows/publish-pages.yml
     with:
       publish_directory: docs
-      public_root_redirect: true
